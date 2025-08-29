@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculator</title>
+  <link rel="stylesheet" href="Calculator.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+
+<body>
+  <div class="calculator" id="calc">
+    <!-- Display -->
+    <div class="display">
+      <input type="text" id="display" readonly>
+    </div>
+
+    <!-- Buttons -->
+    <div class="buttons">
+      <button class="button btn-action" onclick="playSound(); del()">DEL</button>
+      <button class="button btn-action" onclick="playSound(); allclr()">AC</button>
+      <button class="button btn-operator" onclick="playSound(); percent()">%</button>
+      <button class="button btn-operator" onclick="playSound(); setVal('/')">÷</button>
+
+      <button class="button btn-number" onclick="playSound(); setVal(7)">7</button>
+      <button class="button btn-number" onclick="playSound(); setVal(8)">8</button>
+      <button class="button btn-number" onclick="playSound(); setVal(9)">9</button>
+      <button class="button btn-operator" onclick="playSound(); setVal('*')">×</button>
+
+      <button class="button btn-number" onclick="playSound(); setVal(4)">4</button>
+      <button class="button btn-number" onclick="playSound(); setVal(5)">5</button>
+      <button class="button btn-number" onclick="playSound(); setVal(6)">6</button>
+      <button class="button btn-operator" onclick="playSound(); setVal('-')">−</button>
+
+      <button class="button btn-number" onclick="playSound(); setVal(1)">1</button>
+      <button class="button btn-number" onclick="playSound(); setVal(2)">2</button>
+      <button class="button btn-number" onclick="playSound(); setVal(3)">3</button>
+      <button class="button btn-operator" onclick="playSound(); setVal('+')">+</button>
+
+      <button class="button btn-number" onclick="playSound(); setVal(0)">0</button>
+      <button class="button btn-number" onclick="playSound(); setVal('.')">.</button>
+      <button class="button btn-number" onclick="playSound(); setVal('(')">(</button>
+      <button class="button btn-number" onclick="playSound(); setVal(')')">)</button>
+
+      <button class="button btn-equal" onclick="playSound(); result()">=</button>
+    </div>
+  </div>
+
+  <!-- Sound Effect -->
+  <audio id="clickSound" src="https://www.fesliyanstudios.com/play-mp3/387" preload="auto"></audio>
+
+  <script>
+    let field = document.querySelector(`#display`);
+    let sound = document.getElementById("clickSound");
+    field.value = '';
+
+    function playSound() {
+      sound.currentTime = 0;
+      sound.play();
+    }
+
+    function setVal(val) {
+      field.value += val;
+    }
+    function allclr() {
+      field.value = "";
+    }
+    function result() {
+      try {
+        field.value = eval(field.value);
+      } catch {
+        field.value = "Error";
+      }
+    }
+    function del() {
+      field.value = field.value.substr(0, field.value.length - 1);
+    }
+    function percent() {
+      try {
+        field.value = eval(field.value) / 100;
+      } catch {
+        field.value = "Error";
+      }
+    }
+  </script>
+</body>
+
+</html>
